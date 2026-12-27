@@ -26,6 +26,8 @@ const camera = new THREE.PerspectiveCamera(
   100,//far value
 );
 
+camera .position.z=3;
+
 
 // Renderer
 
