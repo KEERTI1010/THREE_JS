@@ -11,10 +11,28 @@ const scene = new THREE.Scene();
 const geometry = new THREE.BoxGeometry(1,1,1);
 
 // 2.material
-const material = new THREE.MeshBasicMaterial({ color : '0xff0000'});
+const material = new THREE.MeshBasicMaterial({ color : '#FF0000'});
 
 // mesh
 const cube = new THREE.Mesh(geometry,material);
+
+/*
+
+Transformation of 3D objects
+1.Position change
+cube.position.x = 4;
+cube.position.set(1,2,1);
+
+2.Scale
+cube.scale.x = 2; and here y j keeps same>>
+cube.scale.set(2,2,2);
+
+3.Rotation
+* unit => Radian
+cube.rotatation.x = Math.PI / 3
+
+
+*/
 
 scene.add(cube)
 
