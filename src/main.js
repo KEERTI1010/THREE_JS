@@ -30,7 +30,7 @@ cube.scale.set(2,2,2);
 3.Rotation
 * unit => Radian
 cube.rotatation.x = Math.PI / 3
-
+cube.rotation.set(Math.PI / 3,Math.PI / 2 , Math.PI / 3)
 
 */
 
@@ -57,4 +57,20 @@ renderer.setSize(window.innerWidth , window.innerHeight);
 
 // renderer ko on kardoo
 
-renderer.render(scene,camera);
+
+
+//Animation
+
+function animate() {
+  cube.rotation.y += 0.1;
+  renderer.render(scene,camera);
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+
+
+
+//renderer.render(scene,camera);
