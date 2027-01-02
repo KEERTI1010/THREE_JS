@@ -4,6 +4,9 @@ import * as THREE from 'three'
 //scene
 const scene = new THREE.Scene();
 
+// Time as reference
+//const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 // 3d object - mesh
 
@@ -33,17 +36,26 @@ cube.rotatation.x = Math.PI / 3
 cube.rotation.set(Math.PI / 3,Math.PI / 2 , Math.PI / 3)
 
 */
+cube.position.z = -5; // in OrthographicCamera this will not matters...no matter how much far or near value u put..it will stay constant
 
 scene.add(cube)
 
 //camera
+// 1. PerspectiveCamera
+/*
+
 const camera = new THREE.PerspectiveCamera(
-  75,
+  75,//Human Eye ka FOV
   window.innerWidth/window.innerHeight,
   0.1,//near value
   100,//far value
 );
 
+*/
+
+// 2. Orthographiccamera
+
+const camera = new THREE.OrthographicCamera(-2,2,2,-2,0.1,100);//(left bound,right,top,bottom,near value,far value)
 camera .position.z=3;
 
 
@@ -62,7 +74,13 @@ renderer.setSize(window.innerWidth , window.innerHeight);
 //Animation
 
 function animate() {
-  cube.rotation.y += 0.1;
+  timer.update();
+  //const delta = clock.getElapsedTime();
+  const delta = timer.getDelta();
+  // cube.rotation.x += 0.1;
+  //cube.rotation.x += delta * 1.1;
+  //cube.rotation.y += 0.012;//by this move slowly
+ // cube.rotation.y += delta * 1; // by this we can run cube in same speed at any monitors..using delta
   renderer.render(scene,camera);
 
   requestAnimationFrame(animate);
